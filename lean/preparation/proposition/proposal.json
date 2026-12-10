@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k,t$ be positive integers with $1\\le t\\le k$.",
+      "id": "parameters",
+      "lean_fragment": "∀ n k t : ℕ, 1 ≤ n → 1 ≤ t → t ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal F$ and $\\mathcal G$ be families of $k$-multisets on $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "families",
+      "lean_fragment": "∀ A B : Finset (Multiset (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $k$-multiset $F$ has nonnegative integer multiplicities $m_i(F)$ with $\\sum_{i=1}^n m_i(F)=k$.",
+      "id": "member-cardinality",
+      "lean_fragment": "(∀ M ∈ A, M.card = k) →\n      (∀ M ∈ B, M.card = k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its intersection with a multiset $G$ has size $|F\\cap G|=\\sum_{i=1}^n\\min\\{m_i(F),m_i(G)\\}$.",
+      "id": "intersection-cardinality",
+      "lean_fragment": "(M ∩ N).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose they are cross $t$-intersecting, so $|F\\cap G|\\ge t$ for every $F\\in\\mathcal F$ and $G\\in\\mathcal G$.",
+      "id": "cross-intersection",
+      "lean_fragment": "(∀ M ∈ A, ∀ N ∈ B, t ≤ (M ∩ N).card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inequality\n$$|\\mathcal F|\\,|\\mathcal G|\\le \\binom{n+k-t-1}{k-t}^{2}$$\nhold for every such choice of parameters and families?",
+      "id": "product-bound",
+      "lean_fragment": "A.card * B.card ≤ (Nat.choose (n + k - t - 1) (k - t)) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9c8931e1b81a256f91fdb68f93c3158d21dbdf70",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the second question of Problem 5.4 as a universal proposition. It uses finite families of multisets with their usual multiplicity and intersection operations.",
+      "credit": "Hongkui Wang and Xinmin Hou posed the question in their 2024 preprint. Meagher and Purdy published the core-family construction in 2011. The cited TrureTuring declaration formalizes a counterexample using that construction.",
+      "motivation": "The family of all k-multisets containing one fixed t-multiset has the proposed star size. Wang and Hou ask whether the square of that size bounds the product for every cross t-intersecting pair.",
+      "statement": "Let $n,k,t$ be positive integers with $1\\le t\\le k$. Let $\\mathcal F$ and $\\mathcal G$ be families of $k$-multisets on $[n]=\\{1,\\ldots,n\\}$. Suppose they are cross $t$-intersecting, so $|F\\cap G|\\ge t$ for every $F\\in\\mathcal F$ and $G\\in\\mathcal G$. Does the inequality\n$$|\\mathcal F|\\,|\\mathcal G|\\le \\binom{n+k-t-1}{k-t}^{2}$$\nhold for every such choice of parameters and families?",
+      "title": "Wang–Hou Problem 5.4, second question on the product bound for cross-intersecting multiset families"
+    },
+    "zh": {
+      "contribution": "将问题 5.4 第二问登记为可证明或否证的全称命题，以有限集表示多重集族，保留原文的重数、交集和不等式方向。",
+      "credit": "Hongkui Wang 与 Xinmin Hou 在 2024 年预印本提出此问。Meagher 与 Purdy 于 2011 年发表构成反例的核心支撑集构造。所引 TrureTuring 声明将采用该构造的反例形式化。",
+      "motivation": "固定一个 t 元多重集后，包含它的全部 k 元多重集组成一个星族。Wang 与 Hou 问这个星族的基数平方是否对任意交叉 t-相交族的基数乘积给出上界。",
+      "statement": "设 $n,k,t$ 为正整数，且 $1\\le t\\le k$。设 $\\mathcal F$ 与 $\\mathcal G$ 是定义在 $[n]=\\{1,\\ldots,n\\}$ 上的 $k$ 元多重集族。假设两族交叉 $t$-相交，即对任意 $F\\in\\mathcal F$ 与 $G\\in\\mathcal G$，均有 $|F\\cap G|\\ge t$。对于所有满足上述条件的参数与多重集族，不等式\n$$|\\mathcal F|\\,|\\mathcal G|\\le \\binom{n+k-t-1}{k-t}^{2}$$\n是否恒成立？",
+      "title": "Wang–Hou 问题 5.4 第二问：交叉相交多重集族的乘积上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-091355-A2D9-WangHouProblem54MultisetProductBound",
+  "review_scope": {
+    "boundary_cases": "Families can coincide and may be empty. An empty family makes the product zero. At t=k the proposed bound is one, and n=1 still admits a multiset with repetitions.",
+    "correspondence": {
+      "conclusion": "It asks for the product of the two family cardinalities to be at most the square of the binomial coefficient with top n+k−t−1 and bottom k−t.",
+      "correspondence": "The bijection i ↦ i−1 from [n] to Fin n preserves multiplicities and intersections. Finset counts each multiset once. Nat.choose agrees with the displayed binomial under the parameter hypotheses.",
+      "definitions": "Section 1, p. 3 defines k-multisets by repetition without order and cardinality by total multiplicity. Intersection multiplicities are minima. A family is a subset of the k-multiset universe.",
+      "hypotheses": "The target ranges over positive n, k and t with t ≤ k. It imposes cardinality k on all members of both families and intersection cardinality at least t on every pair across the two families.",
+      "reviewer": "site-review-xYV2mkzLAB13Vhk0Nhvf38hq6riJWD8Fwvqu9AS8vRg",
+      "scope": "The target covers the universal bound in the second question of Problem 5.4 across all admitted parameters. The first question separately asks for the exact product maximum.",
+      "source_statement": "Section 5, p. 10 of arXiv:2411.02960v1 poses Problem 5.4. Its second question asks whether the displayed upper bound holds for the cross t-intersecting families just introduced."
+    },
+    "dependencies": "The frozen target imports Mathlib for natural arithmetic, Fin, Multiset and Finset. The cited disproof is separate from the target and relies on the pinned TrureTuring module.",
+    "domains": "The parameters lie in the natural numbers with the stated positive bounds. The finite universe of size-k multisets makes every source family representable by a Finset.",
+    "nonvacuity": "For every admitted n, k and t, choose one label and put k copies of it into a multiset. Taking its singleton family on both sides gives an eligible pair.",
+    "preparer": "site-publication-9c8931e1b81a256f91fdb68f93c3158d21dbdf70",
+    "reviewer": "site-review-xYV2mkzLAB13Vhk0Nhvf38hq6riJWD8Fwvqu9AS8vRg",
+    "source_sha256": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893",
+    "target_digest": "f4681939e12dc5d92697b239b1de9211463992c079bc16d7f66af1261c58b7a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hongkui Wang",
+      "Xinmin Hou"
+    ],
+    "locator": "§5, p. 10 (PDF p. 10), Problem 5.4, second question, “Is it true that” followed by the product inequality. Definitions in §1, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Wang and Hou posed the universal product-bound question in their 2024 preprint. The core-support family giving the obstruction was published by Meagher and Purdy in 2011. The cited TrureTuring declaration formalizes a counterexample at (n,k,t) = (7,5,3), with two identical families of size 31 and a proposed bound of 28², thereby refuting the universal inequality.",
+    "revision": "9c8931e1b81a256f91fdb68f93c3158d21dbdf70",
+    "sha256": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893"
+  },
+  "source_digest": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893",
+  "sources": {
+    "README.md": {
+      "sha256": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k t : ℕ, 1 ≤ n → 1 ≤ t → t ≤ k →\n    ∀ A B : Finset (Multiset (Fin n)),\n      (∀ M ∈ A, M.card = k) →\n      (∀ M ∈ B, M.card = k) →\n      (∀ M ∈ A, ∀ N ∈ B, t ≤ (M ∩ N).card) →\n        A.card * B.card ≤ (Nat.choose (n + k - t - 1) (k - t)) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "f4681939e12dc5d92697b239b1de9211463992c079bc16d7f66af1261c58b7a0"
+  },
+  "target_id": "proposition"
+}
