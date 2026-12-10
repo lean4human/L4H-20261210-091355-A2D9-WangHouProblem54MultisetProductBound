@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-091355-A2D9-WangHouProblem54MultisetProductBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,k,t$ be positive integers with $1\\le t\\le k$. Let $\\mathcal F$ and $\\mathcal G$ be families of $k$-multisets on $[n]=\\{1,\\ldots,n\\}$. Suppose they are cross $t$-intersecting, so $|F\\cap G|\\ge t$ for every $F\\in\\mathcal F$ and $G\\in\\mathcal G$. Does the inequality\n$$|\\mathcal F|\\,|\\mathcal G|\\le \\binom{n+k-t-1}{k-t}^{2}$$\nhold for every such choice of parameters and families?",
+          "title": "Wang–Hou Problem 5.4, second question on the product bound for cross-intersecting multiset families",
+          "value": "The proposed expression is the square of the size of a family of $k$-multisets containing a fixed $t$-multiset. Deciding the bound tests whether two such stars always maximize the product of cross-intersecting family sizes."
+        },
+        "zh": {
+          "statement": "设 $n,k,t$ 为正整数，且 $1\\le t\\le k$。设 $\\mathcal F$ 与 $\\mathcal G$ 是定义在 $[n]=\\{1,\\ldots,n\\}$ 上的 $k$ 元多重集族。假设两族交叉 $t$-相交，即对任意 $F\\in\\mathcal F$ 与 $G\\in\\mathcal G$，均有 $|F\\cap G|\\ge t$。对于所有满足上述条件的参数与多重集族，不等式\n$$|\\mathcal F|\\,|\\mathcal G|\\le \\binom{n+k-t-1}{k-t}^{2}$$\n是否恒成立？",
+          "title": "Wang–Hou 问题 5.4 第二问：交叉相交多重集族的乘积上界",
+          "value": "原文提出的上界是包含某个固定 $t$ 元多重集的全体 $k$ 元多重集所成族的基数的平方。判定此上界是否成立，关系到这样的两个星族能否总使交叉相交族的基数乘积达到最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hongkui Wang",
+          "Xinmin Hou"
+        ],
+        "locator": "§5, p. 10 (PDF p. 10), Problem 5.4, second question, “Is it true that” followed by the product inequality. Definitions in §1, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Wang and Hou posed the universal product-bound question in their 2024 preprint. The core-support family giving the obstruction was published by Meagher and Purdy in 2011. The cited TrureTuring declaration formalizes a counterexample at (n,k,t) = (7,5,3), with two identical families of size 31 and a proposed bound of 28², thereby refuting the universal inequality.",
+        "revision": "9c8931e1b81a256f91fdb68f93c3158d21dbdf70",
+        "sha256": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893"
+      },
+      "state": "preparing",
+      "target_digest": "f4681939e12dc5d92697b239b1de9211463992c079bc16d7f66af1261c58b7a0"
+    }
+  }
 }
