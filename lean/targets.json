@@ -24,6 +24,30 @@
           "value": "原文提出的上界是包含某个固定 $t$ 元多重集的全体 $k$ 元多重集所成族的基数的平方。判定此上界是否成立，关系到这样的两个星族能否总使交叉相交族的基数乘积达到最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Families can coincide and may be empty. An empty family makes the product zero. At t=k the proposed bound is one, and n=1 still admits a multiset with repetitions.",
+        "correspondence": {
+          "conclusion": "It asks for the product of the two family cardinalities to be at most the square of the binomial coefficient with top n+k−t−1 and bottom k−t.",
+          "correspondence": "The bijection i ↦ i−1 from [n] to Fin n preserves multiplicities and intersections. Finset counts each multiset once. Nat.choose agrees with the displayed binomial under the parameter hypotheses.",
+          "definitions": "Section 1, p. 3 defines k-multisets by repetition without order and cardinality by total multiplicity. Intersection multiplicities are minima. A family is a subset of the k-multiset universe.",
+          "hypotheses": "The target ranges over positive n, k and t with t ≤ k. It imposes cardinality k on all members of both families and intersection cardinality at least t on every pair across the two families.",
+          "reviewer": "site-review-xYV2mkzLAB13Vhk0Nhvf38hq6riJWD8Fwvqu9AS8vRg",
+          "scope": "The target covers the universal bound in the second question of Problem 5.4 across all admitted parameters. The first question separately asks for the exact product maximum.",
+          "source_statement": "Section 5, p. 10 of arXiv:2411.02960v1 poses Problem 5.4. Its second question asks whether the displayed upper bound holds for the cross t-intersecting families just introduced."
+        },
+        "dependencies": "The frozen target imports Mathlib for natural arithmetic, Fin, Multiset and Finset. The cited disproof is separate from the target and relies on the pinned TrureTuring module.",
+        "domains": "The parameters lie in the natural numbers with the stated positive bounds. The finite universe of size-k multisets makes every source family representable by a Finset.",
+        "evidence": {
+          "audit_sha256": "83a0ab8d335b8a6a753b9793e04eda0499706094c759020c2c6bdacf43eec432",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd41de24f62215521e1450607fc4de14197ecef641b6876ee7b4a629ecd67469"
+        },
+        "nonvacuity": "For every admitted n, k and t, choose one label and put k copies of it into a multiset. Taking its singleton family on both sides gives an eligible pair.",
+        "preparer": "site-publication-9c8931e1b81a256f91fdb68f93c3158d21dbdf70",
+        "reviewer": "site-review-xYV2mkzLAB13Vhk0Nhvf38hq6riJWD8Fwvqu9AS8vRg",
+        "source_sha256": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893",
+        "target_digest": "f4681939e12dc5d92697b239b1de9211463992c079bc16d7f66af1261c58b7a0"
+      },
       "source": {
         "authors": [
           "Hongkui Wang",
@@ -35,7 +59,7 @@
         "revision": "9c8931e1b81a256f91fdb68f93c3158d21dbdf70",
         "sha256": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4681939e12dc5d92697b239b1de9211463992c079bc16d7f66af1261c58b7a0"
     }
   }
