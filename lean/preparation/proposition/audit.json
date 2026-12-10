@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target admits n=1, t=1 and t=k, and admits n<k because labels may repeat within a multiset.",
+      "clause": "parameters",
+      "conclusion": "Every admissible triple is required to satisfy the same product inequality for all eligible family pairs.",
+      "definitions": "The n labels are the positive integers through n in the manuscript and the n elements of Fin n in Lean.",
+      "dependencies": "Only natural number order and arithmetic are required for these parameter hypotheses in the target.",
+      "hypotheses": "The assumptions 1 ≤ n and 1 ≤ t ≤ k imply positivity of all three parameters and permit the binomial arguments.",
+      "nonvacuity": "For example n=k=t=1 satisfies the parameter hypotheses and permits a pair of singleton families.",
+      "quantifiers": "Lean universally binds n, k and t before either family is chosen, as in the parameterized source question.",
+      "scope_and_credit": "These parameters specify the second question of Wang and Hou, Problem 5.4. The text supplies no additional ground-size threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Either family may be empty, and setting A=B is allowed by the cross-intersection definition on p. 3.",
+      "clause": "families",
+      "conclusion": "Taking A.card and B.card yields the two family sizes in the proposed product bound.",
+      "definitions": "Each Finset is a set of multisets over Fin n. Relabeling by i ↦ i−1 preserves multisets and counts each family member once.",
+      "dependencies": "Mathlib provides the Fin n domain, the Multiset type allowing repetition, and Finset for the outer family.",
+      "hypotheses": "The subsequent uniformity hypotheses restrict both families to the source universe of k-multisets.",
+      "nonvacuity": "A common singleton family built from k copies of any available label gives a cross t-intersecting pair.",
+      "quantifiers": "Both Finsets are universally quantified independently after the numerical hypotheses and before the pairwise condition.",
+      "scope_and_credit": "The family definitions are from Wang and Hou, §1. The original universe in Problem 5.4 permits arbitrary multiplicities up to total k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A multiset supported on one label may have cardinality k, and the requirement is vacuous for an empty family.",
+      "clause": "member-cardinality",
+      "conclusion": "Thus all family members in the product inequality belong to the same source universe of k-multisets.",
+      "definitions": "Multiset.card counts total occurrences over Fin n, so it gives the sum of the nonnegative multiplicities in the manuscript.",
+      "dependencies": "The required cardinality operation is Mathlib Multiset.card on the individual multiset.",
+      "hypotheses": "Both family membership hypotheses require exactly k occurrences in each multiset, including any repetitions of a label.",
+      "nonvacuity": "A multiset with one chosen label repeated k times satisfies M.card = k and can belong to either family.",
+      "quantifiers": "The two implications impose the same universal cardinality condition on every M in each of A and B.",
+      "scope_and_credit": "This clause records the definition in Wang and Hou, §1, p. 3 for the unbounded multiset families of Problem 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A label absent from either member contributes zero, and taking a member with itself preserves its full multiplicity.",
+      "clause": "intersection-cardinality",
+      "conclusion": "The Lean expression (M ∩ N).card gives the same intersection size as the manuscript formula.",
+      "definitions": "Mathlib multiset intersection uses the minimum of the two counts per label. The cardinality sums those minima.",
+      "dependencies": "Mathlib supplies Multiset intersection and Multiset.card on a ground type with decidable equality.",
+      "hypotheses": "The ground type is shared by both members, and the uniformity hypotheses make both members have cardinality k.",
+      "nonvacuity": "Two copies of the same k-multiset have intersection cardinality k, which can meet the required threshold.",
+      "quantifiers": "The intersection is taken for each M in A and each N in B under the universal cross-family quantifiers.",
+      "scope_and_credit": "Wang and Hou define multiset intersection on p. 3 by minimum multiplicity, which is the operation used in both questions of Problem 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty side makes the pairwise condition vacuous and the product zero. A shared family must satisfy the cross condition on all its pairs.",
+      "clause": "cross-intersection",
+      "conclusion": "With the preceding hypotheses, cross t-intersection is the final premise of the universal upper bound.",
+      "definitions": "Cross t-intersection in §1 is exactly the inequality on multiset intersection cardinality for every such pair.",
+      "dependencies": "The target uses natural number order and Mathlib multiset intersection cardinality to state the condition.",
+      "hypotheses": "The hypothesis t ≤ (M ∩ N).card is the Lean order form of the manuscript condition |F∩G| ≥ t.",
+      "nonvacuity": "A shared singleton of a size-k multiset meets the hypothesis because its sole intersection has size k.",
+      "quantifiers": "The nested membership quantifiers run over all ordered choices of one member from A and one from B.",
+      "scope_and_credit": "Problem 5.4 uses the cross t-intersection definition from Wang and Hou, §1, with all pairs across the two families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family makes the product zero. At t=k, Nat.choose (n−1) 0 is one, and two nonempty cross families are the same singleton.",
+      "clause": "product-bound",
+      "conclusion": "The frozen Lean inequality preserves the direction ≤ and the exponent 2 in the second question of Problem 5.4.",
+      "definitions": "The left side multiplies Finset cardinals. On the right, Nat.choose has arguments n+k−t−1 and k−t, and its value is squared.",
+      "dependencies": "Mathlib provides Finset cardinals, Nat.choose and natural-number multiplication, exponentiation and order.",
+      "hypotheses": "Since n≥1 and k≥t, k−t and n+k−t−1 agree with the ordinary nonnegative integer differences.",
+      "nonvacuity": "Two copies of a star give an eligible positive product for each admitted triple, since n≥1 allows a fixed t-multiset.",
+      "quantifiers": "The product comparison is required for every parameter triple and both families whenever the preceding hypotheses hold.",
+      "scope_and_credit": "Wang and Hou ask if this bound holds. Meagher and Purdy published the core construction used by the later pinned TrureTuring refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd41de24f62215521e1450607fc4de14197ecef641b6876ee7b4a629ecd67469",
+  "repository": "lean4human/L4H-20261210-091355-A2D9-WangHouProblem54MultisetProductBound",
+  "reviewer_operation": "site-review-xYV2mkzLAB13Vhk0Nhvf38hq6riJWD8Fwvqu9AS8vRg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the second question of Wang and Hou, arXiv:2411.02960v1, §5, p. 10 with the §1, p. 3 definitions. The six clauses account for the parameter range, both families, both uniformity assumptions, minimum-multiplicity intersection, the all-pairs hypothesis, and the squared binomial product bound. Problem 5.4 asks separately for the exact maximum. Problems 5.1 and 5.3 ask for sums. The target carries all the hypotheses and the conclusion of the selected second question.",
+  "source_digest": "94aead08dde99290f02f5ceff1a06fc635acc335f9f92acaa5e7605eadb9f893",
+  "target_id": "proposition"
+}
